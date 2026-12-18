@@ -1,5 +1,5 @@
 // ページ内テキストを日本語に翻訳するコンテンツスクリプト
-// Chrome 内蔵の Translator API / LanguageDetector API を使用（端末内で処理・APIキー不要）
+// ブラウザ内蔵の Translator API / LanguageDetector API を使用（端末内で処理・APIキー不要）
 (() => {
   if (window.__jaTranslator) return; // 二重注入防止
 
@@ -324,7 +324,7 @@
 
   async function translate() {
     if (!('Translator' in self)) {
-      status('このブラウザは内蔵翻訳(Translator API)に対応していません。Chrome 138 以降のPC版が必要です。', { autoHide: 8000 });
+      status('このブラウザは内蔵翻訳(Translator API)に対応していません。Chromium 138 以降ベースのPC版ブラウザが必要です。', { autoHide: 8000 });
       return;
     }
     if (active) { status('翻訳済みです。', { showRevert: true, autoHide: 3000 }); return; }

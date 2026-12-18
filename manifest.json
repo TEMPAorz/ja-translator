@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ページを日本語に翻訳",
   "version": "1.0.0",
-  "description": "ページ内のテキストの言語を自動判定し、日本語に翻訳します（Chrome内蔵の翻訳AIを使用・APIキー不要）。",
+  "description": "ページ内のテキストの言語を自動判定し、日本語に翻訳します（ブラウザ内蔵の翻訳AIを使用・APIキー不要）。Vivaldi など Chromium 系ブラウザ向け。",
   "minimum_chrome_version": "138",
   "permissions": ["activeTab", "scripting"],
   "icons": {
