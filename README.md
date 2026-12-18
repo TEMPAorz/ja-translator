@@ -25,13 +25,25 @@ Google Chrome には最初からページ翻訳機能が付いていますが、
 
 ## インストール
 
-1. ブラウザの拡張機能ページを開く
+1. [Releases](https://github.com/TEMPAorz/ja-translator/releases/latest) から `ja-translator-vX.Y.Z.zip` をダウンロードし、好きな場所に展開する
+   - 展開したフォルダは、拡張機能を使っている間は消したり移動したりしないこと
+2. ブラウザの拡張機能ページを開く
    - Vivaldi: `vivaldi:extensions`
    - Edge: `edge://extensions`
    - Brave: `brave://extensions`
-2. 「デベロッパー モード」をオンにする
-3. 「パッケージ化されていない拡張機能を読み込む」をクリックし、このリポジトリのフォルダを選ぶ
-4. ツールバーにアイコンを表示しておくと便利
+3. 「デベロッパー モード」をオンにする
+4. 「パッケージ化されていない拡張機能を読み込む」をクリックし、展開したフォルダ（`manifest.json` が入っているフォルダ）を選ぶ
+5. ツールバーにアイコンを表示しておくと便利
+
+### 更新するとき
+
+新しい zip を展開して前のフォルダの中身と入れ替え、拡張機能ページでこの拡張機能の再読み込みボタン（↻）を押す。
+
+## リリースの作り方（開発者向け）
+
+1. `manifest.json` の `version` を上げてコミットする
+2. 同じ番号のタグを付けて push する（例: `git tag v1.0.1 && git push origin v1.0.1`）
+3. GitHub Actions が zip を作り、Releases に自動で公開する（タグと `version` が違うと失敗する）
 
 ## 使い方
 

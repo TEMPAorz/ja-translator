@@ -1,0 +1,40 @@
+# v1.2.3 のようなタグを push すると、拡張機能の zip を作って GitHub Release に添付する
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches manifest.json version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          manifest="$(jq -r .version manifest.json)"
+          if [ "$tag" != "$manifest" ]; then
+            echo "::error::タグ ($GITHUB_REF_NAME) と manifest.json の version ($manifest) が一致しません"
+            exit 1
+          fi
+
+      - name: Build zip
+        run: |
+          # 展開したフォルダをそのまま「パッケージ化されていない拡張機能」として読み込めるよう、
+          # manifest.json が zip の一番上に来るようにする
+          zip -r "ja-translator-${GITHUB_REF_NAME}.zip" \
+            manifest.json background.js content.js icons README.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "ja-translator-${GITHUB_REF_NAME}.zip" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
